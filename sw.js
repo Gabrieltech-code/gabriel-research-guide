@@ -1,9 +1,10 @@
-const CACHE_NAME = "gabriel-research-guide-v2";
+const CACHE_NAME = "gabriel-research-guide-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./tailwind.min.js",
   "./manifest.json",
+  "./logo-mark.png",
   "./icon-192.png",
   "./icon-512.png",
   "./privacy-policy.html"
