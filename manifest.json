@@ -1,0 +1,25 @@
+{
+  "name": "Gabriel Research Guide",
+  "short_name": "Gabriel Guide",
+  "description": "Final-Year Project (FYB) finish-line companion: roadmap, Chapters 1–5 builder, topic lab, citations, Taro Yamane calculator, supervisor feedback log, and defense prep.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#183a32",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

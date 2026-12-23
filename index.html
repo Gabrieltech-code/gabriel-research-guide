@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Research Guide — Final-Year Project Companion</title>
+  <meta name="description" content="Step-by-step web app built to guide Final-Year (FYB) research students from topic selection and Chapters 1–5 drafting to citations and defense day." />
+    <meta name="theme-color" content="#183a32" />
+  <meta property="og:title" content="Gabriel Research Guide — Final-Year Project Companion" />
+  <meta property="og:description" content="Free step-by-step FYB project app: Roadmap, Chapters 1–5 builder, Topic Lab, APA/Harvard Citations, Taro Yamane calculator, Supervisor Feedback Log & Defense Prep." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gabrieltech-code.github.io/gabriel-research-guide/" />
+  <meta property="og:image" content="https://gabrieltech-code.github.io/gabriel-research-guide/icon-512.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="./tailwind.min.js"></script>
+  <style>
+    :root {
+      --background: #f6f5f0;
+      --content: #f6f5f0;
+      --card: #ffffff;
+      --sidebar: #eeece4;
+      --border: #dad6c9;
+      --card-border: #e6e2d6;
+      --foreground: #1b221f;
+      --muted-foreground: #5c655f;
+      --placeholder: #8a928c;
+      --primary: #183a32;
+      --primary-foreground: #f7f4eb;
+      --secondary: #ece9df;
+      --secondary-foreground: #1b221f;
+      --accent: #b88b3b;
+      --link: #1c5a4b;
+      --success: #1f7a4c;
+      --warning: #b4690e;
+      --error: #b42318;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #121715;
+        --content: #121715;
+        --card: #1a221e;
+        --sidebar: #161d1a;
+        --border: #2c3832;
+        --card-border: #25302b;
+        --foreground: #f0eee6;
+        --muted-foreground: #a4b0a8;
+        --placeholder: #6e7a72;
+        --primary: #4ca388;
+        --primary-foreground: #0e1714;
+        --secondary: #222c27;
+        --secondary-foreground: #f0eee6;
+        --accent: #d8b263;
+        --link: #68c2a6;
+        --success: #4eb87d;
+        --warning: #e0a040;
+        --error: #f06d62;
+      }
+    }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .font-editorial {
+      font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+    .tab-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .tab-strip {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-enter {
+      animation: fadeSlide 0.2s ease-out both;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-3 py-3.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 font-editorial font-bold text-lg" aria-hidden="true">
+            G
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-editorial text-base sm:text-lg font-bold tracking-tight leading-tight truncate text-[var(--foreground)]">
+              Gabriel Research Guide
+            </h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">
+              Final-Year Project (FYB) Finish-Line Companion
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="exportDraftBundle()"
+            class="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer"
+            title="Download your project plan, chapter notes, and references"
+          >
+            Export Notes
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Research guide sections" class="tab-strip flex items-center gap-1 overflow-x-auto whitespace-nowrap -mb-px">
+        <button type="button" data-tab="roadmap" class="nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer shrink-0">Roadmap</button>
+        <button type="button" data-tab="chapters" class="nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer shrink-0">Chapters 1&ndash;5</button>
+        <button type="button" data-tab="topics" class="nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer shrink-0">Topic Lab</button>
+        <button type="button" data-tab="citations" class="nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer shrink-0">Citations</button>
+        <button type="button" data-tab="toolkit" class="nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer shrink-0">Toolkit</button>
+        <button type="button" data-tab="defense" class="nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 transition cursor-pointer shrink-0">Defense Prep</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-md bg-[var(--foreground)] text-[var(--background)] text-xs font-medium shadow-lg"></div>
+
+    <!-- ======================= 1. ROADMAP ======================= -->
+    <section id="panel-roadmap" class="tab-panel space-y-6">
+      <!-- Project Profile & Finish-Line Summary -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-1.5 min-w-0 flex-1">
+            <p class="text-xs font-medium uppercase tracking-widest text-[var(--muted-foreground)]">
+              Your Project Dashboard
+            </p>
+            <h2 id="heroTitle" class="font-editorial text-xl sm:text-2xl font-bold leading-snug text-[var(--foreground)] break-words">
+              Untitled Final-Year Research Project
+            </h2>
+            <p id="heroMeta" class="text-xs text-[var(--muted-foreground)]">
+              Set your project title, supervisor, and target defense date to personalize your finish-line tracker.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="openProfileModal()" class="px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+              Edit Project Info
+            </button>
+            <button type="button" onclick="switchTab('topics')" class="px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+              Build a Topic
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Meters -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[var(--card-border)]">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-[var(--foreground)]">Finish-Line Milestones</span>
+              <span id="milestonePctLabel" class="font-mono tabular-nums font-bold text-[var(--foreground)]">0%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="milestoneBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="milestoneCountLabel" class="text-xs text-[var(--muted-foreground)]">0 of 32 steps completed</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-[var(--foreground)]">Drafted Word Count (Ch. 1&ndash;5)</span>
+              <span id="wordCountLabel" class="font-mono tabular-nums font-bold text-[var(--foreground)]">0 / 12,000</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+              <div id="wordBar" class="h-full bg-[var(--success)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]" id="countdownSummary">Add a target defense date to start your countdown.</p>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-[var(--card-border)]">
+          <div>
+            <div id="statDaysLeft" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">&mdash;</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Days to Defense</div>
+          </div>
+          <div>
+            <div id="statStagesDone" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">0 / 8</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Stages Complete</div>
+          </div>
+          <div>
+            <div id="statRefs" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">0</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Saved References</div>
+          </div>
+          <div>
+            <div id="statDefenseNotes" class="text-lg sm:text-xl font-bold font-mono tabular-nums text-[var(--foreground)]">0 / 12</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Defense Answers Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-Stage Finish-Line Roadmap -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">8-Stage Finish-Line Roadmap</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">Click any stage to expand its checklist &amp; examiner tips</span>
+        </div>
+        <div id="roadmapStages" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ======================= 2. CHAPTERS 1–5 ======================= -->
+    <section id="panel-chapters" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[var(--foreground)]">Chapter-by-Chapter Builder</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Follow the required structure, copy academic starter templates, and draft notes directly with live word count.</p>
+        </div>
+        <button type="button" onclick="exportDraftBundle()" class="self-start sm:self-auto px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+          Download All Drafts (.txt)
+        </button>
+      </div>
+
+      <!-- Chapter Selector -->
+      <div class="tab-strip flex items-center gap-1.5 overflow-x-auto pb-1" role="group" aria-label="Select chapter">
+        <button type="button" data-ch="prelim" class="ch-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer shrink-0 transition">Abstract &amp; Prelims</button>
+        <button type="button" data-ch="ch1" class="ch-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer shrink-0 transition">Chapter 1: Intro</button>
+        <button type="button" data-ch="ch2" class="ch-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer shrink-0 transition">Chapter 2: Literature</button>
+        <button type="button" data-ch="ch3" class="ch-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer shrink-0 transition">Chapter 3: Methodology</button>
+        <button type="button" data-ch="ch4" class="ch-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer shrink-0 transition">Chapter 4: Analysis</button>
+        <button type="button" data-ch="ch5" class="ch-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer shrink-0 transition">Chapter 5: Conclusion</button>
+      </div>
+
+      <div id="chapterWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5"></div>
+    </section>
+
+    <!-- ======================= 3. TOPIC LAB ======================= -->
+    <section id="panel-topics" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="font-editorial text-2xl font-bold text-[var(--foreground)]">Topic &amp; Proposal Lab</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">Turn a rough idea into a clear, supervisor-ready research title, research questions, objectives, and null hypothesis.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Builder Form -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+          <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">Topic Formula Builder</h3>
+          <div class="space-y-3">
+            <div>
+              <label for="tbVar1" class="block text-xs font-medium text-[var(--foreground)] mb-1">Independent Variable / Main Issue (X)</label>
+              <input id="tbVar1" type="text" placeholder="e.g. Social Media Usage" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="tbVar2" class="block text-xs font-medium text-[var(--foreground)] mb-1">Dependent Variable / Outcome (Y)</label>
+              <input id="tbVar2" type="text" placeholder="e.g. Academic Performance" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="tbPop" class="block text-xs font-medium text-[var(--foreground)] mb-1">Target Group / Population</label>
+              <input id="tbPop" type="text" placeholder="e.g. Undergraduate Students" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="tbLoc" class="block text-xs font-medium text-[var(--foreground)] mb-1">Location / Case Study</label>
+              <input id="tbLoc" type="text" placeholder="e.g. University of Lagos" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="tbFrame" class="block text-xs font-medium text-[var(--foreground)] mb-1">Style of Relationship</label>
+              <select id="tbFrame" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]">
+                <option value="Influence">Influence of X on Y</option>
+                <option value="Impact">Impact of X on Y</option>
+                <option value="Relationship">Relationship Between X and Y</option>
+                <option value="Perception">Assessment of X and Y</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--foreground)]">Topic Readiness Check</span>
+              <span id="readinessLabel" class="font-mono text-[var(--muted-foreground)]">0 / 5</span>
+            </div>
+            <div id="readinessList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Generated Proposal Starter -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">Generated Proposal Starter</h3>
+              <button type="button" onclick="applyGeneratedTitle()" class="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                Set as My Topic
+              </button>
+            </div>
+            <div id="topicPreview" class="space-y-4 text-xs leading-relaxed"></div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" onclick="copyProposalStarter()" class="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+                Copy Proposal Outline
+              </button>
+              <button type="button" onclick="sendOutlineToCh1()" class="px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+                Send to Chapter 1 Draft
+              </button>
+            </div>
+          </div>
+
+          <!-- Sample Topics -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-editorial text-base font-bold text-[var(--foreground)]">Starter Topic Ideas</h3>
+              <select id="sampleCatFilter" class="px-2.5 py-1 rounded text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+                <option value="All">All Fields</option>
+                <option value="Sociology">Sociology &amp; Social Sci.</option>
+                <option value="Education">Education</option>
+                <option value="Business">Management &amp; Econ.</option>
+                <option value="Health">Health &amp; Community</option>
+              </select>
+            </div>
+            <div id="sampleTopicsList" class="divide-y divide-[var(--card-border)]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 4. CITATIONS ======================= -->
+    <section id="panel-citations" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[var(--foreground)]">Citations &amp; Formatting Desk</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Generate clean APA 7th Edition or Harvard citations and maintain an auto-sorted Reference List.</p>
+        </div>
+        <div class="flex items-center gap-1.5" role="group" aria-label="Citation style">
+          <button type="button" data-style="APA" class="cite-style-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition">APA 7th</button>
+          <button type="button" data-style="Harvard" class="cite-style-btn px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition">Harvard</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Generator -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">Citation Generator</h3>
+            <select id="citType" class="px-2.5 py-1.5 rounded text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+              <option value="journal">Journal Article</option>
+              <option value="book">Book</option>
+              <option value="thesis">Thesis / Project</option>
+              <option value="web">Website / Report</option>
+            </select>
+          </div>
+
+          <form id="citForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label for="citAuthor" class="block text-xs font-medium mb-1">Author(s)</label>
+                <input id="citAuthor" required type="text" placeholder="e.g. Okafor, C., & Bello, A." class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+              <div>
+                <label for="citYear" class="block text-xs font-medium mb-1">Year</label>
+                <input id="citYear" required type="text" placeholder="2025" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+            </div>
+            <div>
+              <label for="citTitle" class="block text-xs font-medium mb-1">Title of Work</label>
+              <input id="citTitle" required type="text" placeholder="e.g. Youth digital labor and urban resilience" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div id="citExtraFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] space-y-2 text-xs">
+              <div>
+                <span class="text-[var(--muted-foreground)] font-medium block mb-0.5">In-text preview:</span>
+                <span id="citInTextPreview" class="text-[var(--foreground)] font-medium">(Author, Year)</span>
+              </div>
+              <div>
+                <span class="text-[var(--muted-foreground)] font-medium block mb-0.5">Reference entry preview:</span>
+                <span id="citRefPreview" class="text-[var(--foreground)] leading-relaxed block">Fill the fields above to generate your formatted reference.</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" class="px-4 py-2 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                + Save to Reference List
+              </button>
+              <button type="button" onclick="copyCurrentCitation()" class="px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+                Copy Entry
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Saved References + Formatting Checklist -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">My Reference List (A&ndash;Z)</h3>
+              <button type="button" onclick="copyAllReferences()" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+                Copy All
+              </button>
+            </div>
+            <div id="savedRefsList" class="space-y-2.5 text-xs"></div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+            <h3 class="font-editorial text-base font-bold text-[var(--foreground)]">Submission &amp; Binding Formatting Checklist</h3>
+            <div id="formatChecklist" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 4B. TOOLKIT (YAMANE & FEEDBACK LOG) ======================= -->
+    <section id="panel-toolkit" class="tab-panel hidden space-y-6">
+      <div>
+        <h2 class="font-editorial text-2xl font-bold text-[var(--foreground)]">Research Toolkit</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">Calculate your Chapter 3 sample size with step-by-step workings and track every supervisor correction until sign-off.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Taro Yamane Sample-Size Calculator -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">Taro Yamane Sample-Size Calculator</h3>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5 font-mono">n = N / (1 + N(e)²)</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium shrink-0">Ch. 3</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="ymPop" class="block text-xs font-medium text-[var(--foreground)] mb-1">Total Population (N)</label>
+                <input id="ymPop" type="number" min="1" step="1" value="1500" placeholder="e.g. 1500" class="w-full px-3 py-2 rounded-md text-sm font-mono tabular-nums bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+              <div>
+                <label for="ymErr" class="block text-xs font-medium text-[var(--foreground)] mb-1">Margin of Error (e)</label>
+                <select id="ymErr" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]">
+                  <option value="0.05" selected>0.05 (5% &middot; 95% conf.)</option>
+                  <option value="0.03">0.03 (3% &middot; 97% conf.)</option>
+                  <option value="0.01">0.01 (1% &middot; 99% conf.)</option>
+                  <option value="0.10">0.10 (10% &middot; 90% conf.)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs mb-1">
+                <label for="ymBuffer" class="font-medium text-[var(--foreground)]">Non-Response / Attrition Buffer</label>
+                <span id="ymBufferVal" class="font-mono tabular-nums text-[var(--muted-foreground)]">10%</span>
+              </div>
+              <input id="ymBuffer" type="range" min="0" max="25" step="5" value="10" class="w-full accent-[var(--primary)]" />
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Extra copies to distribute so unreturned questionnaires do not drop you below your minimum sample.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+                <span class="text-xs text-[var(--muted-foreground)] block">Sample Size (n)</span>
+                <div id="ymResult" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[var(--primary)] mt-0.5">316</div>
+                <span id="ymExact" class="text-xs font-mono text-[var(--muted-foreground)]">Exact: 315.79</span>
+              </div>
+              <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+                <span class="text-xs text-[var(--muted-foreground)] block">With Buffer</span>
+                <div id="ymAdjusted" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[var(--foreground)] mt-0.5">348</div>
+                <span id="ymPctPop" class="text-xs font-mono text-[var(--muted-foreground)]">21.1% of N</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 text-xs">
+              <span class="font-semibold text-[var(--foreground)] block">Step-by-Step Working</span>
+              <pre id="ymSteps" class="font-mono text-xs text-[var(--muted-foreground)] whitespace-pre-wrap leading-relaxed m-0"></pre>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyYamaneText()" class="px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                Copy Ch. 3 Write-Up
+              </button>
+              <button type="button" onclick="insertYamaneToCh3()" class="px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+                Insert into Chapter 3
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+            <h4 class="font-editorial text-base font-bold text-[var(--foreground)]">Quick Reference Table (e = 0.05)</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse font-mono tabular-nums">
+                <thead>
+                  <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)] font-sans">
+                    <th class="py-1.5 pr-3 font-medium">Population (N)</th>
+                    <th class="py-1.5 pr-3 font-medium">Sample (n)</th>
+                    <th class="py-1.5 pr-3 font-medium">+10% Buffer</th>
+                    <th class="py-1.5 font-medium text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ymQuickTable" class="divide-y divide-[var(--card-border)]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Supervisor Feedback Log -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">Supervisor Feedback Log</h3>
+                <p id="fbSummary" class="text-xs text-[var(--muted-foreground)] mt-0.5">0 pending &middot; 0 resolved</p>
+              </div>
+              <div class="flex gap-1" role="group" aria-label="Filter feedback">
+                <button type="button" data-fb-filter="All" class="fb-filter-btn px-2.5 py-1 rounded text-xs font-medium cursor-pointer transition">All</button>
+                <button type="button" data-fb-filter="Pending" class="fb-filter-btn px-2.5 py-1 rounded text-xs font-medium cursor-pointer transition">Pending</button>
+                <button type="button" data-fb-filter="Resolved" class="fb-filter-btn px-2.5 py-1 rounded text-xs font-medium cursor-pointer transition">Resolved</button>
+              </div>
+            </div>
+
+            <form id="feedbackForm" class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label for="fbDate" class="block text-xs font-medium mb-1">Meeting Date</label>
+                  <input id="fbDate" type="date" required class="w-full px-2.5 py-1.5 rounded text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+                </div>
+                <div>
+                  <label for="fbSection" class="block text-xs font-medium mb-1">Chapter / Section</label>
+                  <select id="fbSection" class="w-full px-2.5 py-1.5 rounded text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]">
+                    <option value="Topic / Proposal">Topic / Proposal</option>
+                    <option value="Abstract & Prelims">Abstract &amp; Prelims</option>
+                    <option value="Chapter 1">Chapter 1</option>
+                    <option value="Chapter 2">Chapter 2</option>
+                    <option value="Chapter 3">Chapter 3</option>
+                    <option value="Chapter 4">Chapter 4</option>
+                    <option value="Chapter 5">Chapter 5</option>
+                    <option value="References / Format">References / Format</option>
+                    <option value="General">General</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="fbPriority" class="block text-xs font-medium mb-1">Priority</label>
+                  <select id="fbPriority" class="w-full px-2.5 py-1.5 rounded text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]">
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="fbComment" class="block text-xs font-medium mb-1">Correction / Comment Requested</label>
+                <textarea id="fbComment" required rows="2" placeholder="e.g. Recast Objective 2 to match Research Question 2 and add 5 more recent empirical studies..." class="w-full px-3 py-2 rounded text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-y"></textarea>
+              </div>
+              <div>
+                <label for="fbResponse" class="block text-xs font-medium mb-1">Action Taken / Response Note (optional)</label>
+                <input id="fbResponse" type="text" placeholder="e.g. Updated page 14 and highlighted changes in yellow" class="w-full px-3 py-1.5 rounded text-xs bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-3.5 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                  + Log Feedback
+                </button>
+              </div>
+            </form>
+
+            <div id="feedbackList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 5. DEFENSE PREP ======================= -->
+    <section id="panel-defense" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-[var(--foreground)]">Defense Day Prep</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Time your presentation pitch and rehearse confident answers to common examiner questions.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Timer + Slide Outline -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">Practice Pitch Timer</h3>
+              <div class="flex gap-1">
+                <button type="button" onclick="setTimerPreset(5)" class="timer-preset px-2 py-1 rounded text-xs bg-[var(--secondary)] border border-[var(--border)] cursor-pointer" data-min="5">5m</button>
+                <button type="button" onclick="setTimerPreset(7)" class="timer-preset px-2 py-1 rounded text-xs bg-[var(--secondary)] border border-[var(--border)] cursor-pointer" data-min="7">7m</button>
+                <button type="button" onclick="setTimerPreset(10)" class="timer-preset px-2 py-1 rounded text-xs bg-[var(--secondary)] border border-[var(--border)] cursor-pointer" data-min="10">10m</button>
+              </div>
+            </div>
+            <div id="timerDisplay" class="font-mono tabular-nums text-4xl sm:text-5xl font-bold text-center py-4 rounded-md bg-[var(--background)] border border-[var(--card-border)] text-[var(--foreground)]">
+              10:00
+            </div>
+            <p id="timerHint" class="text-xs text-center text-[var(--muted-foreground)]">Aim to finish your presentation 60 seconds early.</p>
+            <div class="flex gap-2">
+              <button type="button" id="timerStartBtn" onclick="toggleTimer()" class="flex-1 px-4 py-2 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                Start
+              </button>
+              <button type="button" onclick="resetTimer()" class="px-4 py-2 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90 transition cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+            <h3 class="font-editorial text-base font-bold text-[var(--foreground)]">10-Slide Winning Deck Outline</h3>
+            <ol class="space-y-2 text-xs text-[var(--muted-foreground)] list-decimal pl-4">
+              <li><strong class="text-[var(--foreground)]">Title Slide:</strong> Topic, your name, matric no., supervisor, date.</li>
+              <li><strong class="text-[var(--foreground)]">Background:</strong> Brief real-world context (2&ndash;3 bullets).</li>
+              <li><strong class="text-[var(--foreground)]">Problem Statement:</strong> The exact gap you investigated.</li>
+              <li><strong class="text-[var(--foreground)]">Objectives &amp; Questions:</strong> Keep them short and aligned.</li>
+              <li><strong class="text-[var(--foreground)]">Theory / Framework:</strong> Core theory anchoring your study.</li>
+              <li><strong class="text-[var(--foreground)]">Methodology:</strong> Design, population, sample size, instrument.</li>
+              <li><strong class="text-[var(--foreground)]">Demographics &amp; Response Rate:</strong> Clean chart/table.</li>
+              <li><strong class="text-[var(--foreground)]">Key Findings:</strong> Highlight your 3&ndash;4 strongest results.</li>
+              <li><strong class="text-[var(--foreground)]">Conclusion &amp; Recommendations:</strong> Tied directly to objectives.</li>
+              <li><strong class="text-[var(--foreground)]">Contribution &amp; Closing:</strong> Thank the panel confidently.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Examiner Q&A -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">Likely Examiner Questions</h3>
+            <select id="qaFilter" class="px-2.5 py-1.5 rounded text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]">
+              <option value="All">All Categories</option>
+              <option value="Topic & Rationale">Topic &amp; Rationale</option>
+              <option value="Literature">Literature</option>
+              <option value="Methodology">Methodology</option>
+              <option value="Findings">Findings</option>
+            </select>
+          </div>
+          <div id="qaList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+    <span>Gabriel Research Guide &middot; Built for Final-Year (FYB) Students</span>
+    <span>All drafts, progress, citations, and prep notes save privately in your browser.</span>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="fixed inset-0 z-40 hidden bg-black/50 p-4 flex items-center justify-center overflow-y-auto" onclick="if(event.target.id==='modalBackdrop') closeModal()">
+    <div id="modalContent" role="dialog" aria-modal="true" class="w-full max-w-lg bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-lg shadow-xl overflow-hidden my-auto"></div>
+  </div>
+
+  <script>
+    // -------------------- DATA --------------------
+    const STAGES = [
+      {
+        id: "s1", num: "01", title: "Topic Selection & Approval", chapter: "topics",
+        tip: "Submit 3 clear, researchable topics to your supervisor so you have strong backups if one is rejected.",
+        tasks: [
+          { id: "t1a", text: "Brainstorm 3 focused topics within your department's scope" },
+          { id: "t1b", text: "Verify enough recent literature (last 5–10 years) exists" },
+          { id: "t1c", text: "Confirm you can realistically access your target respondents" },
+          { id: "t1d", text: "Get formal topic approval from your supervisor" }
+        ]
+      },
+      {
+        id: "s2", num: "02", title: "Chapter 1: Introduction & Proposal", chapter: "ch1",
+        tip: "Make sure every Research Question mirrors a Research Objective word-for-word in meaning.",
+        tasks: [
+          { id: "t2a", text: "Draft Background to the Study (global -> national -> local)" },
+          { id: "t2b", text: "Write sharp Statement of the Problem showing the exact gap" },
+          { id: "t2c", text: "Align Research Questions, Objectives, and Hypotheses" },
+          { id: "t2d", text: "Complete Significance, Scope, and Definition of Terms" }
+        ]
+      },
+      {
+        id: "s3", num: "03", title: "Chapter 2: Literature Review", chapter: "ch2",
+        tip: "Synthesize authors by theme instead of summarizing one article per paragraph. Always cite as you write!",
+        tasks: [
+          { id: "t3a", text: "Collect 25–40 credible sources (journals, books, reports)" },
+          { id: "t3b", text: "Write Conceptual Review covering all key variables" },
+          { id: "t3c", text: "Present Theoretical Framework linked directly to your study" },
+          { id: "t3d", text: "Review empirical studies and close with Summary of Gaps" }
+        ]
+      },
+      {
+        id: "s4", num: "04", title: "Chapter 3: Research Methodology", chapter: "ch3",
+        tip: "Write in future tense during proposal stage and change to past tense after fieldwork is done.",
+        tasks: [
+          { id: "t4a", text: "Justify Research Design (survey, case study, mixed, etc.)" },
+          { id: "t4b", text: "State population, sample size formula (e.g. Taro Yamane), and technique" },
+          { id: "t4c", text: "Draft questionnaire/interview guide & validate with supervisor" },
+          { id: "t4d", text: "Include ethical considerations (consent, anonymity, data safety)" }
+        ]
+      },
+      {
+        id: "s5", num: "05", title: "Fieldwork & Data Collection", chapter: "ch3",
+        tip: "Run a quick pilot test with 10% of your sample to spot confusing questions before full distribution.",
+        tasks: [
+          { id: "t5a", text: "Obtain introduction letter if required by your institution" },
+          { id: "t5b", text: "Pilot-test instrument and refine unclear wording" },
+          { id: "t5c", text: "Administer questionnaires / conduct interviews safely" },
+          { id: "t5d", text: "Record response rate and back up raw data immediately" }
+        ]
+      },
+      {
+        id: "s6", num: "06", title: "Chapter 4: Data Analysis & Discussion", chapter: "ch4",
+        tip: "Never leave a table without explaining the key takeaway and comparing it with Chapter 2 authors.",
+        tasks: [
+          { id: "t6a", text: "Clean, code, and enter collected data (Excel / SPSS / NVivo)" },
+          { id: "t6b", text: "Generate demographic & objective-by-objective tables/charts" },
+          { id: "t6c", text: "Test hypotheses (Chi-square, t-test, correlation, or themes)" },
+          { id: "t6d", text: "Write Discussion of Findings linking back to prior studies" }
+        ]
+      },
+      {
+        id: "s7", num: "07", title: "Chapter 5: Conclusion & Recommendations", chapter: "ch5",
+        tip: "Do not introduce brand-new statistics or literature here—only conclude from what Chapter 4 showed.",
+        tasks: [
+          { id: "t7a", text: "Summarize key findings concisely (1 short bullet/para per objective)" },
+          { id: "t7b", text: "Draw clear conclusions answering each research question" },
+          { id: "t7c", text: "Write practical, targeted recommendations (who should do what)" },
+          { id: "t7d", text: "Add Contributions to Knowledge & Suggestions for Further Studies" }
+        ]
+      },
+      {
+        id: "s8", num: "08", title: "Editing, Plagiarism & Defense", chapter: "defense",
+        tip: "Print a clean spiral-bound review copy for yourself and rehearse your 10-minute slide deck aloud twice.",
+        tasks: [
+          { id: "t8a", text: "Verify Abstract, Table of Contents, and every in-text citation" },
+          { id: "t8b", text: "Check similarity index and paraphrase any flagged passages" },
+          { id: "t8c", text: "Apply supervisor corrections and format margins/page numbers" },
+          { id: "t8d", text: "Prepare defense slides and rehearse Q&A answers out loud" }
+        ]
+      }
+    ];
+
+    const CHAPTERS = {
+      prelim: {
+        title: "Abstract & Preliminary Pages",
+        target: 600,
+        goal: "Write the Abstract last—it is a miniature version of your entire completed study (usually 200–300 words).",
+        outline: [
+          "Title Page, Declaration, Certification & Approval",
+          "Dedication & Acknowledgements",
+          "Abstract (1 paragraph, single-spaced, 200–300 words)",
+          "Table of Contents, List of Tables & List of Figures",
+          "List of Abbreviations / Acronyms (if applicable)"
+        ],
+        templates: [
+          {
+            label: "5-Sentence Abstract Formula",
+            text: "This study examined [topic] among [population] in [location]. Using a [research design], data were collected from [sample size] respondents selected through [sampling technique] with a structured [questionnaire/interview guide]. Data were analyzed using [descriptive/inferential tool]. The findings revealed that [main finding 1] and [main finding 2]. The study concludes that [conclusion] and recommends that [actionable recommendation]."
+          }
+        ]
+      },
+      ch1: {
+        title: "Chapter 1: Introduction",
+        target: 2000,
+        goal: "Hook the reader, prove a real problem exists, and clearly state the boundaries of your research.",
+        outline: [
+          "1.1 Background to the Study (funnel: broad -> local)",
+          "1.2 Statement of the Problem (the gap & why it matters)",
+          "1.3 Research Questions (3–4 focused questions)",
+          "1.4 Objectives of the Study (aligned 1:1 with questions)",
+          "1.5 Research Hypotheses (if quantitative)",
+          "1.6 Significance of the Study (academic & practical value)",
+          "1.7 Scope / Delimitation of the Study",
+          "1.8 Operational Definition of Terms"
+        ],
+        templates: [
+          {
+            label: "Problem Statement Starter",
+            text: "Although previous studies have explored [broad issue], limited empirical attention has been paid to how [independent variable] shapes [dependent variable] among [target population] in [location]. Consequently, [negative outcome/gap persists]. Without context-specific evidence, [stakeholders] remain uncertain about effective interventions. This study therefore investigates..."
+          },
+          {
+            label: "Objective Action Verbs",
+            text: "To examine the extent of... | To assess the influence of... | To determine the relationship between... | To identify the key challenges facing... | To suggest strategies for..."
+          }
+        ]
+      },
+      ch2: {
+        title: "Chapter 2: Literature Review",
+        target: 3500,
+        goal: "Show you understand the scholarly conversation, anchor your study in theory, and expose the gap you are filling.",
+        outline: [
+          "2.1 Conceptual Review (define & unpack every variable)",
+          "2.2 Theoretical Framework (1–2 core theories & relevance)",
+          "2.3 Empirical Review (synthesize recent studies by theme)",
+          "2.4 Appraisal of Reviewed Literature & Research Gap"
+        ],
+        templates: [
+          {
+            label: "Empirical Synthesis Paragraph",
+            text: "Examining [theme], [Author A] (Year) found that [finding] in [context]. Similarly, [Author B] (Year) reported [supporting finding]. However, [Author C] (Year) observed [contrasting finding], largely due to [methodological/contextual difference]. Taken together, these studies leave open the question of..."
+          },
+          {
+            label: "Theory Application Line",
+            text: "This theory is directly relevant to the present study because it explains how [concept from theory] influences [your dependent variable] among [your target group]."
+          }
+        ]
+      },
+      ch3: {
+        title: "Chapter 3: Research Methodology",
+        target: 1800,
+        goal: "Explain your research blueprint so clearly that another student could replicate your exact study.",
+        outline: [
+          "3.1 Research Design (e.g. descriptive survey, case study)",
+          "3.2 Area / Setting of the Study",
+          "3.3 Population of the Study",
+          "3.4 Sample Size & Sampling Technique",
+          "3.5 Research Instrument (structure & scaling)",
+          "3.6 Validity & Reliability of the Instrument",
+          "3.7 Method of Data Collection & Analysis",
+          "3.8 Ethical Considerations"
+        ],
+        templates: [
+          {
+            label: "Taro Yamane Sample Formula",
+            text: "Using Taro Yamane's formula: n = N / (1 + N(e)²), where n = sample size, N = total population, and e = margin of error (typically 0.05 at 95% confidence level)."
+          },
+          {
+            label: "Ethical Considerations Starter",
+            text: "Participation in this study was entirely voluntary. Informed consent was obtained from all respondents prior to data collection, and no personally identifying details were recorded. All responses were kept strictly confidential and used solely for academic purposes."
+          }
+        ]
+      },
+      ch4: {
+        title: "Chapter 4: Data Presentation & Analysis",
+        target: 2800,
+        goal: "Present clean, readable results organized around your objectives, then discuss what the numbers or themes mean.",
+        outline: [
+          "4.1 Response Rate & Data Screening",
+          "4.2 Socio-Demographic Profile of Respondents",
+          "4.3 Analysis by Research Question / Objective",
+          "4.4 Test of Hypotheses (if quantitative)",
+          "4.5 Discussion of Findings (compare with Chapter 2!)"
+        ],
+        templates: [
+          {
+            label: "Table Interpretation Formula",
+            text: "Table 4.x shows that out of [N] respondents, [n] ([%]) reported [highest category], while [n] ([%]) indicated [lowest category]. With a mean score of [value] (above/below the criterion mean of [2.50/3.00]), this suggests that..."
+          },
+          {
+            label: "Discussion Link to Literature",
+            text: "This finding aligns with [Author] (Year), who similarly established that [...], but contrasts with [Author] (Year), possibly because of differences in [setting, period, or sample]."
+          }
+        ]
+      },
+      ch5: {
+        title: "Chapter 5: Summary, Conclusion & Recommendations",
+        target: 1300,
+        goal: "Bring the study home cleanly. Every recommendation must flow logically from a specific finding.",
+        outline: [
+          "5.1 Summary of the Study & Major Findings",
+          "5.2 Conclusion (direct answers to research questions)",
+          "5.3 Recommendations (specific, practical, audience-named)",
+          "5.4 Contributions to Knowledge",
+          "5.5 Limitations & Suggestions for Further Studies"
+        ],
+        templates: [
+          {
+            label: "Recommendation Structure",
+            text: "In view of the finding that [summary of finding], [specific stakeholder, e.g. University Management / Ministry] should [concrete action], so as to [expected outcome]."
+          }
+        ]
+      }
+    };
+
+    const SAMPLE_TOPICS = [
+      { cat: "Sociology", x: "Social Media Usage", y: "Interpersonal Relationships", pop: "Undergraduate Students", loc: "University of Ibadan", frame: "Influence" },
+      { cat: "Sociology", x: "Youth Unemployment", y: "Community Safety", pop: "Young Adults", loc: "Ikeja LGA, Lagos", frame: "Impact" },
+      { cat: "Education", x: "Peer Tutoring Programs", y: "Academic Achievement", pop: "Senior Secondary Students", loc: "Enugu Metropolis", frame: "Influence" },
+      { cat: "Business", x: "Mobile Banking Adoption", y: "Financial Inclusion", pop: "Small Business Owners", loc: "Kano Municipal", frame: "Impact" },
+      { cat: "Health", x: "Workplace Stress", y: "Mental Well-being", pop: "Hospital Nurses", loc: "Abuja FCT", frame: "Relationship" },
+      { cat: "Business", x: "Remote Work Flexibility", y: "Employee Productivity", pop: "Tech Startup Staff", loc: "Lagos State", frame: "Influence" }
+    ];
+
+    const READINESS_ITEMS = [
+      { id: "r1", text: "Can I collect the data within 4–6 weeks?" },
+      { id: "r2", text: "Are both variables clearly measurable or observable?" },
+      { id: "r3", text: "Can I find at least 20 peer-reviewed papers on it?" },
+      { id: "r4", text: "Is it ethical and safe for respondents and me?" },
+      { id: "r5", text: "Is the topic narrow enough (one clear group & location)?" }
+    ];
+
+    const FORMAT_ITEMS = [
+      { id: "f1", text: "Consistent font (Times New Roman 12pt) & 1.5 or 2.0 line spacing" },
+      { id: "f2", text: "Correct margins (typically 1.5 in left for binding, 1 in others)" },
+      { id: "f3", text: "Roman numerals (i, ii, iii) on prelim pages; Arabic (1, 2, 3) from Ch. 1" },
+      { id: "f4", text: "Every in-text citation appears in the Reference List (and vice versa)" },
+      { id: "f5", text: "All tables numbered cleanly by chapter (Table 4.1, 4.2, etc.)" },
+      { id: "f6", text: "Spell-check, grammar pass & similarity report completed" }
+    ];
+
+    const DEFENSE_QA = [
+      {
+        id: "q1", cat: "Topic & Rationale",
+        q: "Why did you choose this specific topic?",
+        tip: "Briefly connect a real-world observation to the scholarly gap in literature. Show genuine interest, not just 'my supervisor gave me'."
+      },
+      {
+        id: "q2", cat: "Topic & Rationale",
+        q: "What is the exact problem your study tried to solve?",
+        tip: "State your Statement of the Problem in 2 crisp sentences: what is wrong/missing, and why addressing it matters."
+      },
+      {
+        id: "q3", cat: "Topic & Rationale",
+        q: "Why did you select this particular location or case study?",
+        tip: "Explain accessibility, demographic relevance, and why that setting uniquely illustrates the issue."
+      },
+      {
+        id: "q4", cat: "Literature",
+        q: "Which theory anchored your work and why?",
+        tip: "Name the theorist(s), state the core idea in one sentence, and explain how it predicts or clarifies your findings."
+      },
+      {
+        id: "q5", cat: "Literature",
+        q: "What gap in previous studies does your research fill?",
+        tip: "Highlight a context gap (new location/group), time gap (post-2020 realities), or methodological gap."
+      },
+      {
+        id: "q6", cat: "Literature",
+        q: "How recent were the sources in your literature review?",
+        tip: "Point out that you prioritized peer-reviewed sources from the last 5–10 years while retaining classic foundational texts."
+      },
+      {
+        id: "q7", cat: "Methodology",
+        q: "Why did you choose this research design?",
+        tip: "Explain why it best answers your research questions (e.g., survey design fits measuring patterns across a large population)."
+      },
+      {
+        id: "q8", cat: "Methodology",
+        q: "How did you determine your sample size?",
+        tip: "State the exact population figure, the formula used (e.g. Taro Yamane or Cochran), margin of error (5%), and final sample."
+      },
+      {
+        id: "q9", cat: "Methodology",
+        q: "How did you ensure validity and reliability?",
+        tip: "Mention supervisor/expert review (content/face validity) and pilot-testing or Cronbach's alpha (if quantitative)."
+      },
+      {
+        id: "q10", cat: "Findings",
+        q: "What was your most surprising or significant finding?",
+        tip: "Pick one standout finding, cite the exact percentage/mean or theme, and explain briefly why it matters."
+      },
+      {
+        id: "q11", cat: "Findings",
+        q: "How realistic are your recommendations?",
+        tip: "Show that each recommendation targets a specific body (e.g., management, government, community) and directly matches your data."
+      },
+      {
+        id: "q12", cat: "Findings",
+        q: "If you had to repeat this study, what would you do differently?",
+        tip: "Give an honest, thoughtful limitation (e.g., adding qualitative interviews or expanding to multiple campuses)."
+      }
+    ];
+
+    // -------------------- STATE --------------------
+    const STORE_KEY = "gabriel_research_guide_v1";
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+    const s = loadState() || {};
+    let state = {
+      activeTab: s.activeTab || "roadmap",
+      activeChapter: s.activeChapter || "ch1",
+      openStage: s.openStage || "s1",
+      profile: s.profile || {
+        studentName: "",
+        title: "",
+        department: "Sociology",
+        supervisor: "",
+        defenseDate: ""
+      },
+      tasksDone: Array.isArray(s.tasksDone) ? s.tasksDone : [],
+      drafts: s.drafts || { prelim: "", ch1: "", ch2: "", ch3: "", ch4: "", ch5: "" },
+      readiness: Array.isArray(s.readiness) ? s.readiness : [],
+      formatDone: Array.isArray(s.formatDone) ? s.formatDone : [],
+      citeStyle: s.citeStyle || "APA",
+      refs: Array.isArray(s.refs) ? s.refs : [],
+      feedback: Array.isArray(s.feedback) ? s.feedback : [],
+      feedbackFilter: s.feedbackFilter || "All",
+      qaNotes: s.qaNotes || {}
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // -------------------- UTILITIES --------------------
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function countWords(text) {
+      const cleaned = String(text || "").trim();
+      return cleaned ? cleaned.split(/\s+/).length : 0;
+    }
+    function totalWords() {
+      return Object.values(state.drafts).reduce((sum, txt) => sum + countWords(txt), 0);
+    }
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => showToast("Copy failed—select manually"));
+      } else {
+        showToast(label);
+      }
+    }
+
+    // -------------------- NAVIGATION --------------------
+    function switchTab(tab) {
+      state.activeTab = tab;
+      persist();
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = active
+          ? "nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 border-[var(--primary)] text-[var(--foreground)] transition cursor-pointer shrink-0"
+          : "nav-tab px-3.5 py-2.5 text-sm font-medium border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer shrink-0";
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        const show = p.id === `panel-${tab}`;
+        p.classList.toggle("hidden", !show);
+        if (show) {
+          p.classList.remove("panel-enter");
+          void p.offsetWidth;
+          p.classList.add("panel-enter");
+        }
+      });
+      if (tab === "roadmap") renderRoadmap();
+      if (tab === "chapters") renderChapterWorkspace();
+      if (tab === "topics") renderTopicLab();
+      if (tab === "citations") renderCitations();
+      if (tab === "toolkit") renderToolkit();
+      if (tab === "defense") renderDefense();
+    }
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // -------------------- 1. ROADMAP --------------------
+    function renderRoadmap() {
+      const p = state.profile;
+      document.getElementById("heroTitle").textContent = p.title.trim() || "Untitled Final-Year Research Project";
+      const metaParts = [];
+      if (p.studentName.trim()) metaParts.push(p.studentName.trim());
+      if (p.department.trim()) metaParts.push(`Dept. of ${p.department.trim()}`);
+      if (p.supervisor.trim()) metaParts.push(`Supervisor: ${p.supervisor.trim()}`);
+      document.getElementById("heroMeta").textContent = metaParts.length
+        ? metaParts.join(" · ")
+        : "Set your project title, supervisor, and target defense date to personalize your finish-line tracker.";
+
+      const allTasks = STAGES.flatMap(st => st.tasks);
+      const doneCount = allTasks.filter(t => state.tasksDone.includes(t.id)).length;
+      const pct = Math.round((doneCount / allTasks.length) * 100);
+      document.getElementById("milestonePctLabel").textContent = `${pct}%`;
+      document.getElementById("milestoneBar").style.width = `${pct}%`;
+      document.getElementById("milestoneCountLabel").textContent = `${doneCount} of ${allTasks.length} steps completed`;
+
+      const words = totalWords();
+      const wordTarget = 12000;
+      document.getElementById("wordCountLabel").textContent = `${words.toLocaleString()} / ${wordTarget.toLocaleString()}`;
+      document.getElementById("wordBar").style.width = `${Math.min(100, Math.round((words / wordTarget) * 100))}%`;
+
+      if (p.defenseDate) {
+        const diff = Math.ceil((new Date(p.defenseDate + "T00:00:00") - new Date()) / (1000 * 60 * 60 * 24));
+        if (diff > 0) {
+          document.getElementById("statDaysLeft").textContent = diff;
+          document.getElementById("countdownSummary").textContent = `Target defense: ${new Date(p.defenseDate + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} (${diff} days away).`;
+        } else if (diff === 0) {
+          document.getElementById("statDaysLeft").textContent = "Today";
+          document.getElementById("countdownSummary").textContent = "Defense day is today—go shine!";
+        } else {
+          document.getElementById("statDaysLeft").textContent = "Past";
+          document.getElementById("countdownSummary").textContent = `Target date passed ${Math.abs(diff)} days ago. Update if rescheduled.`;
+        }
+      } else {
+        document.getElementById("statDaysLeft").textContent = "—";
+        document.getElementById("countdownSummary").textContent = "Add a target defense date to start your countdown.";
+      }
+
+      const stagesDone = STAGES.filter(st => st.tasks.every(t => state.tasksDone.includes(t.id))).length;
+      document.getElementById("statStagesDone").textContent = `${stagesDone} / ${STAGES.length}`;
+      document.getElementById("statRefs").textContent = state.refs.length;
+      const ansCount = DEFENSE_QA.filter(q => (state.qaNotes[q.id] || "").trim().length > 0).length;
+      document.getElementById("statDefenseNotes").textContent = `${ansCount} / ${DEFENSE_QA.length}`;
+
+      document.getElementById("roadmapStages").innerHTML = STAGES.map(st => {
+        const completed = st.tasks.filter(t => state.tasksDone.includes(t.id)).length;
+        const allDone = completed === st.tasks.length;
+        const isOpen = state.openStage === st.id;
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleStage('${st.id}')"
+              class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[var(--background)]/60 transition cursor-pointer"
+              aria-expanded="${isOpen}"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-md flex items-center justify-center font-mono text-xs font-bold shrink-0 ${allDone ? "bg-[var(--success)] text-[var(--primary-foreground)]" : "bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)]"}">
+                  ${allDone ? "✓" : st.num}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-editorial text-sm sm:text-base font-bold text-[var(--foreground)] truncate">${esc(st.title)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${completed} of ${st.tasks.length} complete</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">${isOpen ? "Hide" : "Open"}</span>
+            </button>
+            ${isOpen ? `
+              <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-[var(--card-border)] space-y-3">
+                <p class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--card-border)] rounded-md p-3">
+                  <strong class="text-[var(--foreground)]">Examiner tip:</strong> ${esc(st.tip)}
+                </p>
+                <div class="space-y-2.5">
+                  ${st.tasks.map(t => {
+                    const checked = state.tasksDone.includes(t.id);
+                    return `
+                      <label class="flex items-start gap-2.5 text-sm cursor-pointer">
+                        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleTask('${t.id}')" class="mt-1 accent-[var(--primary)]" />
+                        <span class="text-xs sm:text-sm ${checked ? "line-through text-[var(--muted-foreground)]" : "text-[var(--foreground)]"}">${esc(t.text)}</span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+                <div class="pt-1 flex justify-end">
+                  <button type="button" onclick="openStageWorkspace('${st.chapter}')" class="text-xs font-medium text-[var(--link)] hover:underline cursor-pointer">
+                    Open related workspace &rarr;
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleStage(id) {
+      state.openStage = state.openStage === id ? "" : id;
+      persist();
+      renderRoadmap();
+    }
+    function toggleTask(id) {
+      const i = state.tasksDone.indexOf(id);
+      if (i >= 0) state.tasksDone.splice(i, 1);
+      else state.tasksDone.push(id);
+      persist();
+      renderRoadmap();
+    }
+    function openStageWorkspace(target) {
+      if (target === "topics" || target === "defense") {
+        switchTab(target);
+      } else {
+        state.activeChapter = target;
+        switchTab("chapters");
+      }
+    }
+
+    function openProfileModal() {
+      const p = state.profile;
+      showModal(`
+        <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+          <h3 class="font-editorial text-lg font-bold">Project Details</h3>
+          <button type="button" onclick="closeModal()" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-lg cursor-pointer" aria-label="Close">&times;</button>
+        </div>
+        <form id="profileForm" class="p-5 space-y-3.5">
+          <div>
+            <label for="pfTitle" class="block text-xs font-medium mb-1">Working Project Title</label>
+            <input id="pfTitle" type="text" value="${esc(p.title)}" placeholder="e.g. Influence of Social Media on Academic Performance..." class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="pfName" class="block text-xs font-medium mb-1">Your Name</label>
+              <input id="pfName" type="text" value="${esc(p.studentName)}" placeholder="e.g. Gabriel" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="pfDept" class="block text-xs font-medium mb-1">Department</label>
+              <input id="pfDept" type="text" value="${esc(p.department)}" placeholder="e.g. Sociology" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="pfSup" class="block text-xs font-medium mb-1">Supervisor Name</label>
+              <input id="pfSup" type="text" value="${esc(p.supervisor)}" placeholder="e.g. Dr. Amina Bello" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+            <div>
+              <label for="pfDate" class="block text-xs font-medium mb-1">Target Defense Date</label>
+              <input id="pfDate" type="date" value="${esc(p.defenseDate)}" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-3.5 py-2 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Save Details</button>
+          </div>
+        </form>
+      `);
+      document.getElementById("profileForm").addEventListener("submit", e => {
+        e.preventDefault();
+        state.profile = {
+          title: document.getElementById("pfTitle").value.trim(),
+          studentName: document.getElementById("pfName").value.trim(),
+          department: document.getElementById("pfDept").value.trim(),
+          supervisor: document.getElementById("pfSup").value.trim(),
+          defenseDate: document.getElementById("pfDate").value
+        };
+        persist();
+        closeModal();
+        renderRoadmap();
+        showToast("Project profile updated");
+      });
+    }
+
+    // -------------------- 2. CHAPTERS 1–5 --------------------
+    function renderChapterWorkspace() {
+      const chId = state.activeChapter;
+      document.querySelectorAll(".ch-btn").forEach(btn => {
+        const active = btn.dataset.ch === chId;
+        btn.className = active
+          ? "ch-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0 transition"
+          : "ch-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer shrink-0 transition";
+      });
+
+      const ch = CHAPTERS[chId];
+      const text = state.drafts[chId] || "";
+      const words = countWords(text);
+      const pct = Math.min(100, Math.round((words / ch.target) * 100));
+
+      document.getElementById("chapterWorkspace").innerHTML = `
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+            <h3 class="font-editorial text-lg font-bold text-[var(--foreground)]">${esc(ch.title)}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(ch.goal)}</p>
+            <div>
+              <h4 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-2">Required Sections</h4>
+              <ul class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4">
+                ${ch.outline.map(line => `<li>${esc(line)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+            <h4 class="font-editorial text-base font-bold text-[var(--foreground)]">Starter Templates</h4>
+            ${ch.templates.map((tpl, idx) => `
+              <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--card-border)] space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-[var(--foreground)]">${esc(tpl.label)}</span>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="insertTemplate('${chId}', ${idx})" class="text-[var(--link)] hover:underline cursor-pointer">Insert</button>
+                    <button type="button" onclick="copyTemplate('${chId}', ${idx})" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Copy</button>
+                  </div>
+                </div>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">${esc(tpl.text)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-editorial text-base font-bold text-[var(--foreground)]">Draft &amp; Notes Pad</h4>
+              <p class="text-xs text-[var(--muted-foreground)]">Auto-saves as you type</p>
+            </div>
+            <div class="text-right">
+              <div id="chWordCount" class="text-xs font-mono tabular-nums font-bold text-[var(--foreground)]">${words.toLocaleString()} / ${ch.target.toLocaleString()} words</div>
+              <div class="w-32 h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden mt-1">
+                <div id="chWordBar" class="h-full bg-[var(--primary)] transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+          <textarea
+            id="chapterDraftInput"
+            rows="16"
+            placeholder="Start drafting ${esc(ch.title)} here, or click 'Insert' on a starter template on the left..."
+            class="w-full flex-1 px-3.5 py-3 rounded-md text-sm leading-relaxed bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-y"
+          >${esc(text)}</textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="draftSaveStatus" class="text-[var(--muted-foreground)]">Saved locally</span>
+            <button type="button" onclick="copyText(state.drafts['${chId}'] || '', 'Chapter draft copied')" class="px-3 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] cursor-pointer hover:opacity-90">
+              Copy This Chapter
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("chapterDraftInput").addEventListener("input", e => {
+        state.drafts[chId] = e.target.value;
+        persist();
+        const w = countWords(e.target.value);
+        document.getElementById("chWordCount").textContent = `${w.toLocaleString()} / ${ch.target.toLocaleString()} words`;
+        document.getElementById("chWordBar").style.width = `${Math.min(100, Math.round((w / ch.target) * 100))}%`;
+        document.getElementById("draftSaveStatus").textContent = "Saved just now";
+      });
+    }
+
+    document.querySelectorAll(".ch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeChapter = btn.dataset.ch;
+        persist();
+        renderChapterWorkspace();
+      });
+    });
+
+    function insertTemplate(chId, idx) {
+      const tpl = CHAPTERS[chId].templates[idx].text;
+      state.drafts[chId] = (state.drafts[chId] ? state.drafts[chId].trimEnd() + "\n\n" : "") + tpl;
+      persist();
+      renderChapterWorkspace();
+      showToast("Template inserted into draft");
+    }
+    function copyTemplate(chId, idx) {
+      copyText(CHAPTERS[chId].templates[idx].text, "Template copied");
+    }
+
+    // -------------------- 3. TOPIC LAB --------------------
+    function buildTopicBundle() {
+      const x = document.getElementById("tbVar1").value.trim() || "Social Media Usage";
+      const y = document.getElementById("tbVar2").value.trim() || "Academic Performance";
+      const pop = document.getElementById("tbPop").value.trim() || "Undergraduate Students";
+      const loc = document.getElementById("tbLoc").value.trim() || "a Selected University";
+      const frame = document.getElementById("tbFrame").value;
+
+      const frameMap = {
+        Influence: `The Influence of ${x} on ${y} Among ${pop} in ${loc}`,
+        Impact: `The Impact of ${x} on ${y} Among ${pop} in ${loc}`,
+        Relationship: `Relationship Between ${x} and ${y} Among ${pop} in ${loc}`,
+        Perception: `An Assessment of ${x} and ${y} Among ${pop} in ${loc}`
+      };
+
+      const title = frameMap[frame];
+      const objectives = [
+        `To examine the level and patterns of ${x.toLowerCase()} among ${pop.toLowerCase()} in ${loc}.`,
+        `To determine the ${frame.toLowerCase() === "relationship" ? "relationship between" : "effect of"} ${x.toLowerCase()} ${frame.toLowerCase() === "relationship" ? "and" : "on"} ${y.toLowerCase()} among ${pop.toLowerCase()}.`,
+        `To identify the challenges and coping strategies related to ${x.toLowerCase()} and ${y.toLowerCase()} in ${loc}.`
+      ];
+      const questions = [
+        `What is the pattern of ${x.toLowerCase()} among ${pop.toLowerCase()} in ${loc}?`,
+        `To what extent does ${x.toLowerCase()} affect ${y.toLowerCase()} among ${pop.toLowerCase()} in ${loc}?`,
+        `What practical measures can improve ${y.toLowerCase()} in relation to ${x.toLowerCase()}?`
+      ];
+      const hypothesis = `H₀: There is no significant relationship between ${x.toLowerCase()} and ${y.toLowerCase()} among ${pop.toLowerCase()} in ${loc}.`;
+      return { title, objectives, questions, hypothesis };
+    }
+
+    function renderTopicPreview() {
+      const b = buildTopicBundle();
+      document.getElementById("topicPreview").innerHTML = `
+        <div class="p-3.5 rounded-md bg-[var(--background)] border border-[var(--card-border)]">
+          <span class="text-[var(--muted-foreground)] font-medium block mb-1">Proposed Title</span>
+          <div class="font-editorial text-sm sm:text-base font-bold text-[var(--foreground)] leading-snug">${esc(b.title)}</div>
+        </div>
+        <div>
+          <span class="font-semibold text-[var(--foreground)] block mb-1">Research Objectives</span>
+          <ol class="list-decimal pl-4 space-y-1 text-[var(--muted-foreground)]">
+            ${b.objectives.map(o => `<li>${esc(o)}</li>`).join("")}
+          </ol>
+        </div>
+        <div>
+          <span class="font-semibold text-[var(--foreground)] block mb-1">Research Questions</span>
+          <ol class="list-decimal pl-4 space-y-1 text-[var(--muted-foreground)]">
+            ${b.questions.map(q => `<li>${esc(q)}</li>`).join("")}
+          </ol>
+        </div>
+        <div>
+          <span class="font-semibold text-[var(--foreground)] block mb-1">Null Hypothesis</span>
+          <p class="text-[var(--muted-foreground)]">${esc(b.hypothesis)}</p>
+        </div>
+      `;
+    }
+
+    function proposalPlainText() {
+      const b = buildTopicBundle();
+      return `TITLE: ${b.title}\n\nOBJECTIVES:\n${b.objectives.map((o, i) => `${i + 1}. ${o}`).join("\n")}\n\nRESEARCH QUESTIONS:\n${b.questions.map((q, i) => `${i + 1}. ${q}`).join("\n")}\n\nNULL HYPOTHESIS:\n${b.hypothesis}`;
+    }
+
+    function applyGeneratedTitle() {
+      state.profile.title = buildTopicBundle().title;
+      persist();
+      showToast("Saved as your active project title!");
+    }
+    function copyProposalStarter() {
+      copyText(proposalPlainText(), "Proposal outline copied");
+    }
+    function sendOutlineToCh1() {
+      const text = proposalPlainText();
+      state.drafts.ch1 = (state.drafts.ch1 ? state.drafts.ch1.trimEnd() + "\n\n" : "") + text;
+      state.profile.title = buildTopicBundle().title;
+      state.activeChapter = "ch1";
+      persist();
+      switchTab("chapters");
+      showToast("Proposal outline sent to Chapter 1");
+    }
+
+    function renderTopicLab() {
+      renderTopicPreview();
+      document.getElementById("readinessLabel").textContent = `${state.readiness.length} / ${READINESS_ITEMS.length}`;
+      document.getElementById("readinessList").innerHTML = READINESS_ITEMS.map(r => {
+        const checked = state.readiness.includes(r.id);
+        return `
+          <label class="flex items-start gap-2 text-xs cursor-pointer">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleReadiness('${r.id}')" class="mt-0.5 accent-[var(--primary)]" />
+            <span class="${checked ? "text-[var(--foreground)] font-medium" : "text-[var(--muted-foreground)]"}">${esc(r.text)}</span>
+          </label>
+        `;
+      }).join("");
+
+      const cat = document.getElementById("sampleCatFilter").value;
+      const list = SAMPLE_TOPICS.filter(t => cat === "All" || t.cat === cat);
+      document.getElementById("sampleTopicsList").innerHTML = list.map((t, idx) => `
+        <div class="py-2.5 first:pt-0 last:pb-0 flex items-start justify-between gap-3 text-xs">
+          <div class="min-w-0">
+            <div class="font-medium text-[var(--foreground)] leading-snug">${esc(t.frame)} of ${esc(t.x)} on ${esc(t.y)} among ${esc(t.pop)} (${esc(t.loc)})</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${esc(t.cat)}</div>
+          </div>
+          <button type="button" onclick="loadSampleTopic(${SAMPLE_TOPICS.indexOf(t)})" class="shrink-0 text-[var(--link)] hover:underline cursor-pointer">Use</button>
+        </div>
+      `).join("");
+    }
+
+    function toggleReadiness(id) {
+      const i = state.readiness.indexOf(id);
+      if (i >= 0) state.readiness.splice(i, 1);
+      else state.readiness.push(id);
+      persist();
+      renderTopicLab();
+    }
+    function loadSampleTopic(idx) {
+      const t = SAMPLE_TOPICS[idx];
+      document.getElementById("tbVar1").value = t.x;
+      document.getElementById("tbVar2").value = t.y;
+      document.getElementById("tbPop").value = t.pop;
+      document.getElementById("tbLoc").value = t.loc;
+      document.getElementById("tbFrame").value = t.frame;
+      renderTopicPreview();
+      showToast("Loaded sample into builder");
+    }
+
+    ["tbVar1", "tbVar2", "tbPop", "tbLoc", "tbFrame"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderTopicPreview);
+      document.getElementById(id).addEventListener("change", renderTopicPreview);
+    });
+    document.getElementById("sampleCatFilter").addEventListener("change", renderTopicLab);
+
+    // -------------------- 4. CITATIONS --------------------
+    function renderExtraCitFields() {
+      const typ = document.getElementById("citType").value;
+      const box = document.getElementById("citExtraFields");
+      if (typ === "journal") {
+        box.innerHTML = `
+          <div><label for="citSource" class="block text-xs font-medium mb-1">Journal Name</label><input id="citSource" type="text" placeholder="e.g. Nigerian Journal of Sociology" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+          <div><label for="citDetail" class="block text-xs font-medium mb-1">Vol(Issue), Pages</label><input id="citDetail" type="text" placeholder="e.g. 12(2), 45–62" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+        `;
+      } else if (typ === "book") {
+        box.innerHTML = `
+          <div><label for="citSource" class="block text-xs font-medium mb-1">Publisher</label><input id="citSource" type="text" placeholder="e.g. Oxford University Press" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+          <div><label for="citDetail" class="block text-xs font-medium mb-1">Edition / City (optional)</label><input id="citDetail" type="text" placeholder="e.g. 3rd ed." class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+        `;
+      } else if (typ === "thesis") {
+        box.innerHTML = `
+          <div><label for="citSource" class="block text-xs font-medium mb-1">Institution</label><input id="citSource" type="text" placeholder="e.g. University of Ibadan" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+          <div><label for="citDetail" class="block text-xs font-medium mb-1">Degree Type</label><input id="citDetail" type="text" placeholder="e.g. B.Sc. project" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div><label for="citSource" class="block text-xs font-medium mb-1">Site / Organization</label><input id="citSource" type="text" placeholder="e.g. World Bank" class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+          <div><label for="citDetail" class="block text-xs font-medium mb-1">URL</label><input id="citDetail" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-md text-sm bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)]" /></div>
+        `;
+      }
+      ["citSource", "citDetail"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", updateCitPreview);
+      });
+      updateCitPreview();
+    }
+
+    function formatCitation() {
+      const style = state.citeStyle;
+      const typ = document.getElementById("citType").value;
+      const author = (document.getElementById("citAuthor").value || "").trim() || "Author, A.";
+      const year = (document.getElementById("citYear").value || "").trim() || "2025";
+      const title = (document.getElementById("citTitle").value || "").trim() || "Title of the study";
+      const source = (document.getElementById("citSource")?.value || "").trim();
+      const detail = (document.getElementById("citDetail")?.value || "").trim();
+
+      const surname = author.split(",")[0].trim() || author;
+      const inText = style === "APA" ? `(${surname}, ${year})` : `(${surname} ${year})`;
+
+      let ref = "";
+      if (style === "APA") {
+        if (typ === "journal") ref = `${author} (${year}). ${title}. ${source || "Journal Name"}${detail ? `, ${detail}` : ""}.`;
+        else if (typ === "book") ref = `${author} (${year}). ${title}${detail ? ` (${detail})` : ""}. ${source || "Publisher"}.`;
+        else if (typ === "thesis") ref = `${author} (${year}). ${title} [Unpublished ${detail || "undergraduate project"}]. ${source || "University Name"}.`;
+        else ref = `${author} (${year}). ${title}. ${source ? `${source}. ` : ""}${detail || ""}`.trim();
+      } else {
+        if (typ === "journal") ref = `${author} (${year}) '${title}', ${source || "Journal Name"}${detail ? `, ${detail}` : ""}.`;
+        else if (typ === "book") ref = `${author} (${year}) ${title}.${detail ? ` ${detail}.` : ""} ${source || "Publisher"}.`;
+        else if (typ === "thesis") ref = `${author} (${year}) ${title}. Unpublished ${detail || "B.Sc. project"}, ${source || "University Name"}.`;
+        else ref = `${author} (${year}) ${title}. ${source ? `${source}. ` : ""}${detail ? `Available at: ${detail}.` : ""}`.trim();
+      }
+      return { inText, ref, sortKey: author.toLowerCase() };
+    }
+
+    function updateCitPreview() {
+      const f = formatCitation();
+      document.getElementById("citInTextPreview").textContent = f.inText;
+      document.getElementById("citRefPreview").textContent = f.ref;
+    }
+
+    function copyCurrentCitation() {
+      copyText(formatCitation().ref, "Formatted reference copied");
+    }
+
+    document.getElementById("citType").addEventListener("change", renderExtraCitFields);
+    ["citAuthor", "citYear", "citTitle"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateCitPreview);
+    });
+    document.getElementById("citForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const f = formatCitation();
+      state.refs.push({ id: "ref" + Date.now(), style: state.citeStyle, text: f.ref, sortKey: f.sortKey });
+      state.refs.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+      persist();
+      e.target.reset();
+      updateCitPreview();
+      renderCitations();
+      showToast("Saved to your Reference List");
+    });
+
+    function renderCitations() {
+      document.querySelectorAll(".cite-style-btn").forEach(btn => {
+        const active = btn.dataset.style === state.citeStyle;
+        btn.className = active
+          ? "cite-style-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition"
+          : "cite-style-btn px-3 py-1.5 rounded-md text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer transition";
+      });
+
+      const listEl = document.getElementById("savedRefsList");
+      if (!state.refs.length) {
+        listEl.innerHTML = `<div class="py-6 text-center text-[var(--muted-foreground)]">No saved references yet. Generate one on the left to start building your A&ndash;Z bibliography.</div>`;
+      } else {
+        listEl.innerHTML = state.refs.map(r => `
+          <div class="p-3 rounded-md bg-[var(--background)] border border-[var(--card-border)] flex items-start justify-between gap-3">
+            <div class="leading-relaxed text-[var(--foreground)]">${esc(r.text)}</div>
+            <button type="button" onclick="deleteRef('${r.id}')" class="text-[var(--error)] hover:underline shrink-0 cursor-pointer">Delete</button>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("formatChecklist").innerHTML = FORMAT_ITEMS.map(f => {
+        const checked = state.formatDone.includes(f.id);
+        return `
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleFormat('${f.id}')" class="mt-0.5 accent-[var(--primary)]" />
+            <span class="${checked ? "line-through text-[var(--muted-foreground)]" : "text-[var(--foreground)]"}">${esc(f.text)}</span>
+          </label>
+        `;
+      }).join("");
+      updateCitPreview();
+    }
+
+    document.querySelectorAll(".cite-style-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.citeStyle = btn.dataset.style;
+        persist();
+        renderCitations();
+      });
+    });
+
+    function deleteRef(id) {
+      state.refs = state.refs.filter(r => r.id !== id);
+      persist();
+      renderCitations();
+    }
+    function copyAllReferences() {
+      if (!state.refs.length) return showToast("No references to copy yet");
+      copyText(state.refs.map(r => r.text).join("\n\n"), "All references copied A–Z");
+    }
+    function toggleFormat(id) {
+      const i = state.formatDone.indexOf(id);
+      if (i >= 0) state.formatDone.splice(i, 1);
+      else state.formatDone.push(id);
+      persist();
+      renderCitations();
+    }
+
+    // -------------------- 5. DEFENSE PREP --------------------
+    let timerSeconds = 600;
+    let timerDefault = 600;
+    let timerInterval = null;
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+    function updateTimerUI() {
+      const el = document.getElementById("timerDisplay");
+      el.textContent = formatClock(timerSeconds);
+      el.classList.toggle("text-[var(--error)]", timerSeconds <= 60 && timerSeconds > 0);
+      document.getElementById("timerHint").textContent = timerSeconds === 0
+        ? "Time's up! Wrap up with your closing thank-you."
+        : timerSeconds <= 60
+          ? "Final minute — summarize your conclusion & recommendations."
+          : "Aim to finish your presentation 60 seconds early.";
+    }
+    function setTimerPreset(min) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerStartBtn").textContent = "Start";
+      timerDefault = min * 60;
+      timerSeconds = timerDefault;
+      updateTimerUI();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById("timerStartBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Resume";
+      } else {
+        if (timerSeconds <= 0) timerSeconds = timerDefault;
+        btn.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "Start";
+            showToast("Defense practice timer finished!");
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = timerDefault;
+      document.getElementById("timerStartBtn").textContent = "Start";
+      updateTimerUI();
+    }
+
+    function renderDefense() {
+      updateTimerUI();
+      const cat = document.getElementById("qaFilter").value;
+      const list = DEFENSE_QA.filter(q => cat === "All" || q.cat === cat);
+      document.getElementById("qaList").innerHTML = list.map(q => {
+        const note = state.qaNotes[q.id] || "";
+        return `
+          <details class="bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden group" ${note ? "open" : ""}>
+            <summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-3 text-sm font-medium text-[var(--foreground)] list-none hover:bg-[var(--background)]/50">
+              <div class="min-w-0">
+                <span class="text-xs text-[var(--muted-foreground)] block">${esc(q.cat)}${note ? " · Answer saved" : ""}</span>
+                <span class="font-editorial font-bold">${esc(q.q)}</span>
+              </div>
+              <span class="text-xs text-[var(--muted-foreground)] shrink-0">Tips</span>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-[var(--card-border)] space-y-2.5 text-xs">
+              <p class="text-[var(--muted-foreground)] leading-relaxed"><strong class="text-[var(--foreground)]">How to answer:</strong> ${esc(q.tip)}</p>
+              <textarea
+                rows="3"
+                data-qa="${q.id}"
+                placeholder="Write your personalized talking points for this question..."
+                class="qa-note-input w-full px-3 py-2 rounded-md text-xs bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] resize-y"
+              >${esc(note)}</textarea>
+            </div>
+          </details>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".qa-note-input").forEach(el => {
+        el.addEventListener("input", e => {
+          state.qaNotes[e.target.dataset.qa] = e.target.value;
+          persist();
+        });
+      });
+    }
+    document.getElementById("qaFilter").addEventListener("change", renderDefense);
+
+    // -------------------- 4B. TOOLKIT (YAMANE & FEEDBACK LOG) --------------------
+    const YAMANE_PRESETS = [100, 250, 500, 1000, 2000, 5000, 10000];
+
+    function calcYamane(N, e, bufferPct) {
+      if (!N || N < 1) return null;
+      const e2 = e * e;
+      const nE2 = N * e2;
+      const denom = 1 + nE2;
+      const exact = N / denom;
+      const n = Math.ceil(exact);
+      const adjusted = Math.ceil(n * (1 + bufferPct / 100));
+      const pct = ((n / N) * 100).toFixed(1);
+      return { N, e, e2, nE2, denom, exact, n, adjusted, bufferPct, pct };
+    }
+
+    function yamaneWriteUp(r) {
+      const conf = r.e === 0.01 ? "99%" : r.e === 0.03 ? "97%" : r.e === 0.10 ? "90%" : "95%";
+      let text = `Using Taro Yamane's (1967) sample size determination formula, n = N / (1 + N(e)²), where N = ${r.N.toLocaleString()} is the target population and e = ${r.e} (${conf} confidence level):\n\n`;
+      text += `n = ${r.N.toLocaleString()} / (1 + ${r.N.toLocaleString()}(${r.e})²)\n`;
+      text += `n = ${r.N.toLocaleString()} / (1 + ${r.nE2.toFixed(4).replace(/\.?0+$/, "")})\n`;
+      text += `n = ${r.N.toLocaleString()} / ${r.denom.toFixed(4).replace(/\.?0+$/, "")} = ${r.exact.toFixed(2)} ≈ ${r.n} respondents.`;
+      if (r.bufferPct > 0) {
+        text += ` To account for a ${r.bufferPct}% non-response/attrition margin, ${r.adjusted} copies of the research instrument will be distributed.`;
+      }
+      return text;
+    }
+
+    function renderYamane() {
+      const N = parseInt(document.getElementById("ymPop").value, 10);
+      const e = parseFloat(document.getElementById("ymErr").value);
+      const bufferPct = parseInt(document.getElementById("ymBuffer").value, 10) || 0;
+      document.getElementById("ymBufferVal").textContent = `${bufferPct}%`;
+
+      const r = calcYamane(N, e, bufferPct);
+      if (!r) {
+        document.getElementById("ymResult").textContent = "—";
+        document.getElementById("ymExact").textContent = "Enter N ≥ 1";
+        document.getElementById("ymAdjusted").textContent = "—";
+        document.getElementById("ymPctPop").textContent = "";
+        document.getElementById("ymSteps").textContent = "Enter a valid total population (N) above to compute the sample size.";
+      } else {
+        document.getElementById("ymResult").textContent = r.n.toLocaleString();
+        document.getElementById("ymExact").textContent = `Exact: ${r.exact.toFixed(2)}`;
+        document.getElementById("ymAdjusted").textContent = r.adjusted.toLocaleString();
+        document.getElementById("ymPctPop").textContent = `${r.pct}% of N`;
+        document.getElementById("ymSteps").textContent =
+          `n = ${r.N.toLocaleString()} / (1 + ${r.N.toLocaleString()} × (${r.e})²)\n` +
+          `n = ${r.N.toLocaleString()} / (1 + ${r.nE2.toFixed(4).replace(/\.?0+$/, "")})\n` +
+          `n = ${r.N.toLocaleString()} / ${r.denom.toFixed(4).replace(/\.?0+$/, "")} = ${r.exact.toFixed(2)} ≈ ${r.n}`;
+      }
+
+      document.getElementById("ymQuickTable").innerHTML = YAMANE_PRESETS.map(pop => {
+        const q = calcYamane(pop, 0.05, 10);
+        return `
+          <tr>
+            <td class="py-1.5 pr-3 text-[var(--foreground)]">${pop.toLocaleString()}</td>
+            <td class="py-1.5 pr-3 font-bold text-[var(--primary)]">${q.n.toLocaleString()}</td>
+            <td class="py-1.5 pr-3 text-[var(--muted-foreground)]">${q.adjusted.toLocaleString()}</td>
+            <td class="py-1.5 text-right font-sans">
+              <button type="button" onclick="setYamanePop(${pop})" class="text-[var(--link)] hover:underline cursor-pointer">Use</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function setYamanePop(pop) {
+      document.getElementById("ymPop").value = pop;
+      document.getElementById("ymErr").value = "0.05";
+      renderYamane();
+      showToast(`Population set to ${pop.toLocaleString()}`);
+    }
+
+    function copyYamaneText() {
+      const r = calcYamane(
+        parseInt(document.getElementById("ymPop").value, 10),
+        parseFloat(document.getElementById("ymErr").value),
+        parseInt(document.getElementById("ymBuffer").value, 10) || 0
+      );
+      if (!r) return showToast("Enter a valid population first");
+      copyText(yamaneWriteUp(r), "Chapter 3 sample-size write-up copied");
+    }
+
+    function insertYamaneToCh3() {
+      const r = calcYamane(
+        parseInt(document.getElementById("ymPop").value, 10),
+        parseFloat(document.getElementById("ymErr").value),
+        parseInt(document.getElementById("ymBuffer").value, 10) || 0
+      );
+      if (!r) return showToast("Enter a valid population first");
+      const text = yamaneWriteUp(r);
+      state.drafts.ch3 = (state.drafts.ch3 ? state.drafts.ch3.trimEnd() + "\n\n" : "") + text;
+      state.activeChapter = "ch3";
+      persist();
+      switchTab("chapters");
+      showToast("Inserted Yamane working into Chapter 3");
+    }
+
+    ["ymPop", "ymErr", "ymBuffer"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderYamane);
+      document.getElementById(id).addEventListener("change", renderYamane);
+    });
+
+    function renderFeedbackLog() {
+      const dateInput = document.getElementById("fbDate");
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      document.querySelectorAll(".fb-filter-btn").forEach(btn => {
+        const active = btn.dataset.fbFilter === state.feedbackFilter;
+        btn.className = active
+          ? "fb-filter-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition"
+          : "fb-filter-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)] cursor-pointer transition";
+      });
+
+      const pendingCount = state.feedback.filter(f => !f.resolved).length;
+      const resolvedCount = state.feedback.length - pendingCount;
+      document.getElementById("fbSummary").textContent = `${pendingCount} pending · ${resolvedCount} resolved`;
+
+      const list = state.feedback.filter(f => {
+        if (state.feedbackFilter === "Pending") return !f.resolved;
+        if (state.feedbackFilter === "Resolved") return f.resolved;
+        return true;
+      });
+
+      const container = document.getElementById("feedbackList");
+      if (!list.length) {
+        container.innerHTML = `<div class="py-6 text-center text-xs text-[var(--muted-foreground)] border border-dashed border-[var(--border)] rounded-md">${state.feedback.length ? "No feedback entries match this filter." : "No supervisor comments logged yet. Add corrections after your next meeting so nothing gets missed."}</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(f => {
+        const prioClass = f.priority === "Urgent"
+          ? "text-[var(--error)] border-[var(--error)]/40"
+          : f.priority === "High"
+            ? "text-[var(--warning)] border-[var(--warning)]/40"
+            : "text-[var(--muted-foreground)] border-[var(--border)]";
+        return `
+          <div class="p-3.5 rounded-md border border-[var(--card-border)] bg-[var(--background)] space-y-2 text-xs ${f.resolved ? "opacity-75" : ""}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${esc(f.section)}</span>
+                <span class="px-1.5 py-0.5 rounded border ${prioClass} font-medium">${esc(f.priority)}</span>
+                <span class="text-[var(--muted-foreground)] font-mono">${esc(f.date)}</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="toggleFeedbackResolved('${esc(f.id)}')" class="font-medium ${f.resolved ? "text-[var(--muted-foreground)]" : "text-[var(--success)]"} hover:underline cursor-pointer">
+                  ${f.resolved ? "Reopen" : "Mark Resolved"}
+                </button>
+                <button type="button" onclick="deleteFeedback('${esc(f.id)}')" class="text-[var(--error)] hover:underline cursor-pointer">Delete</button>
+              </div>
+            </div>
+            <p class="text-[var(--foreground)] leading-relaxed ${f.resolved ? "line-through text-[var(--muted-foreground)]" : ""}">${esc(f.comment)}</p>
+            ${f.response ? `<div class="text-[var(--muted-foreground)] pl-2.5 border-l-2 border-[var(--primary)]/50"><strong class="text-[var(--foreground)]">Response:</strong> ${esc(f.response)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".fb-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.feedbackFilter = btn.dataset.fbFilter;
+        persist();
+        renderFeedbackLog();
+      });
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.feedback.unshift({
+        id: "fb" + Date.now(),
+        date: document.getElementById("fbDate").value || new Date().toISOString().slice(0, 10),
+        section: document.getElementById("fbSection").value,
+        priority: document.getElementById("fbPriority").value,
+        comment: document.getElementById("fbComment").value.trim(),
+        response: document.getElementById("fbResponse").value.trim(),
+        resolved: false
+      });
+      persist();
+      document.getElementById("fbComment").value = "";
+      document.getElementById("fbResponse").value = "";
+      renderFeedbackLog();
+      showToast("Supervisor feedback logged");
+    });
+
+    function toggleFeedbackResolved(id) {
+      const item = state.feedback.find(f => f.id === id);
+      if (!item) return;
+      item.resolved = !item.resolved;
+      persist();
+      renderFeedbackLog();
+      showToast(item.resolved ? "Marked as resolved" : "Reopened feedback item");
+    }
+
+    function deleteFeedback(id) {
+      state.feedback = state.feedback.filter(f => f.id !== id);
+      persist();
+      renderFeedbackLog();
+      showToast("Feedback entry removed");
+    }
+
+    function renderToolkit() {
+      renderYamane();
+      renderFeedbackLog();
+    }
+
+    // -------------------- EXPORT --------------------
+    function exportDraftBundle() {
+      const p = state.profile;
+      const header = [
+        "GABRIEL RESEARCH GUIDE — PROJECT EXPORT",
+        "=========================================",
+        `Title: ${p.title || "(Not set yet)"}`,
+        `Student: ${p.studentName || "(Not set)"}`,
+        `Department: ${p.department || "(Not set)"}`,
+        `Supervisor: ${p.supervisor || "(Not set)"}`,
+        `Target Defense Date: ${p.defenseDate || "(Not set)"}`,
+        `Total Drafted Words: ${totalWords().toLocaleString()}`,
+        ""
+      ].join("\n");
+
+      const chaptersText = Object.entries(CHAPTERS).map(([k, ch]) => {
+        const body = (state.drafts[k] || "").trim() || "[No draft notes yet]";
+        return `\n--- ${ch.title.toUpperCase()} ---\n\n${body}\n`;
+      }).join("\n");
+
+      const refsText = state.refs.length
+        ? `\n--- REFERENCES (A-Z) ---\n\n${state.refs.map(r => r.text).join("\n\n")}\n`
+        : "\n--- REFERENCES ---\n\n[No saved references yet]\n";
+
+      const feedbackText = state.feedback.length
+        ? `\n--- SUPERVISOR FEEDBACK LOG ---\n\n${state.feedback.map(f => `[${f.resolved ? "RESOLVED" : "PENDING"}] ${f.date} | ${f.section} (${f.priority})\nComment: ${f.comment}${f.response ? `\nAction: ${f.response}` : ""}`).join("\n\n")}\n`
+        : "\n--- SUPERVISOR FEEDBACK LOG ---\n\n[No feedback entries logged yet]\n";
+
+      const blob = new Blob([header + chaptersText + refsText + feedbackText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gabriel_research_project_export.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Exported project notes (.txt)");
+    }
+
+    // -------------------- MODAL --------------------
+    function showModal(html) {
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.remove("hidden");
+    }
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.add("hidden");
+    }
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // -------------------- INIT --------------------
+    renderExtraCitFields();
+    renderRoadmap();
+    renderChapterWorkspace();
+    renderTopicLab();
+    renderCitations();
+    renderToolkit();
+    renderDefense();
+    switchTab(state.activeTab);
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
